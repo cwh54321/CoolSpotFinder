@@ -82,6 +82,7 @@ public class ChatController {
             String primaryId = nearbyShelters.get(0).getShelterId();
             return ResponseEntity.ok(new ChatResponse(answer, shelterResponses, primaryId));
         } catch (Exception e) {
+            e.printStackTrace();
             Map<String, String> error = new HashMap<>();
             error.put("error_code", "LLM_TIMEOUT_OR_ERROR");
             error.put("message", "잠시 후 다시 시도해주세요");
@@ -90,8 +91,7 @@ public class ChatController {
     }
 
     private String callGemini(String prompt) {
-        String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + geminiApiKey;
-
+        String url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent?key=" + geminiApiKey;
         Map<String, Object> part = new HashMap<>();
         part.put("text", prompt);
 
