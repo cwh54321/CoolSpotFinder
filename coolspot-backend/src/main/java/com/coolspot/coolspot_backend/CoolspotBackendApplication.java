@@ -24,8 +24,8 @@ public class CoolspotBackendApplication {
 	@Bean
 	public RestTemplate restTemplate(RestTemplateBuilder builder) {
 		return builder
-				.connectTimeout(Duration.ofSeconds(10))
-				.readTimeout(Duration.ofSeconds(10))
+				.connectTimeout(Duration.ofSeconds(20))
+				.readTimeout(Duration.ofSeconds(20))
 				.build();
 	}
 
